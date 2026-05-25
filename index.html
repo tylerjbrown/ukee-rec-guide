@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring 2026 Recreation Guide | District of Ucluelet</title>
+    <style>
+        /* Ucluelet Coastal Inspired Design System Brand Palette */
+        :root {
+            --bg-color: #f0f4f5;         /* West Coast Muted Sandstone / Slate Tint */
+            --card-bg: #ffffff;          /* Crisp White Cards */
+            --text-primary: #1c2a30;     /* Deep Pacific Coast Charcoal */
+            --text-secondary: #526670;   /* Muted Ocean Fog Gray */
+            --ucluelet-teal: #008080;    /* Distinctive Ukee Emerald / Teal Primary */
+            --ucluelet-hover: #005a5a;   /* Deep Teal Hover Accent */
+            --border-color: #cfdadf;     /* Balanced Muted Border Tint */
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            /* Geometric Sans-Serif Stack Inspired by Municipal Portals */
+            --font-stack: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-stack);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.5;
+            padding-bottom: 100px;
+        }
+
+        /* Municipal Glassmorphism Top Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(28, 42, 48, 0.95); /* Deep Charcoal Navbar */
+            border-bottom: 3px solid var(--ucluelet-teal);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            height: 60px;
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            color: #cfdadf;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        /* Hero Layout Styling */
+        .hero {
+            max-width: 1024px;
+            margin: 45px auto 25px;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .hero span {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ucluelet-teal);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-top: 8px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 32px;
+            font-weight: 400;
+        }
+
+        /* Filter Pills Grid Layout */
+        .category-tabs {
+            max-width: 900px;
+            margin: 0 auto 40px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 0 24px;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 6px; /* Shifted from round to modern crisp geometry */
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+            text-decoration: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--ucluelet-teal);
+            color: var(--ucluelet-teal);
+            background-color: #fafafa;
+        }
+
+        /* Target Content Sections */
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .content-section {
+            scroll-margin-top: 90px;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 18px;
+            color: var(--text-primary);
+            border-left: 4px solid var(--ucluelet-teal);
+            padding-left: 12px;
+        }
+
+        /* Crisp Collapsible Menu Cards */
+        .accordion-item {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .accordion-item:hover {
+            box-shadow: 0 5px 15px rgba(28,42,48,0.08);
+            border-color: var(--ucluelet-teal);
+        }
+
+        .accordion-header {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 20px 24px;
+            text-align: left;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .accordion-icon {
+            font-size: 18px;
+            color: var(--ucluelet-teal);
+            font-weight: 700;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            background: #fafbfc;
+        }
+
+        .accordion-body {
+            padding: 4px 24px 24px 24px;
+            font-size: 15px;
+            color: var(--text-primary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Structured Meta Data Grid */
+        .program-meta {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            background: var(--card-bg);
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+
+        .meta-label {
+            font-weight: 700;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.03em;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* Standard Civic Style Action Button */
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--ucluelet-teal);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 4px; /* Crisp square-corner accents */
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: background-color 0.2s ease;
+            margin-top: 14px;
+            box-shadow: 0 2px 4px rgba(0, 128, 128, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--ucluelet-hover);
+        }
+
+        /* Modern Alert Flags */
+        .badge-cancelled {
+            background-color: #fce8e6;
+            color: #c53929;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-left: 10px;
+            border: 1px solid #f7c8c4;
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 30px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Municipal Navigation Header -->
+    <header>
+        <nav class="nav-container">
+            <a href="#" class="logo">District of Ucluelet</a>
+            <div class="nav-links">
+                <a href="#earlyyears">Early Years</a>
+                <a href="#children">Children & Youth</a>
+                <a href="#sports">Leagues & Sports</a>
+                <a href="#adults">Adult Programs</a>
+                <a href="#olderadults">50+ Active Living</a>
+                <a href="#register">How to Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Section Header -->
+    <section class="hero">
+        <span>Parks & Recreation Portal</span>
+        <h1>Spring 2026 Recreation Guide</h1>
+        <p>Registration opens March 25 at 9:00 AM. Dynamic schedules running from April through June 2026.</p>
+    </section>
+
+    <!-- Target pills grid anchor jumps -->
+    <div class="category-tabs">
+        <a href="#earlyyears" class="tab-btn">👶 Early Years Gym</a>
+        <a href="#children" class="tab-btn">🧒 Children & Clay</a>
+        <a href="#sports" class="tab-btn">⚾ Ball & Soccer</a>
+        <a href="#adults" class="tab-btn">🧘 Adult Fitness</a>
+        <a href="#olderadults" class="tab-btn">👵 Older Adults (50+)</a>
+        <a href="#register" class="tab-btn">💳 Info & Registration</a>
+    </div>
+
+    <!-- Main Structured Context Node Layout -->
+    <main>
+
+        <!-- SUBSECTION: EARLY YEARS -->
+        <section id="earlyyears" class="content-section">
+            <h2 class="section-title">Early Years Programs</h2>
+            
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Parent & Tot Gymnastics (Ages 1.5 - 3)</span>
+                    <span class="accordion-icon">💾</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Uses the fundamentals of gymnastics and basic mat work to help jumpstart physical literacy. Parents participate with their children through active circuits, songs, games, and exploration.</p>
+                        <div class="program-meta">
+                            <div><span class="meta-label">Schedule & Location</span>Mondays, April 13 - June 22 (No Class May 18) @ UCC Main Hall</div>
+                            <div><span class="meta-label">Time Frame</span>11:00 AM - 11:45 AM</div>
+                            <div><span class="meta-label">Registration Cost</span>10 sessions / $110</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Tiny Tumblers (Ages 3 - 5)</span>
+                    <span class="accordion-icon">💾</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Introduces young children to safe gross motor movement through organized gymnastics with play, games, and circuits. Please bring a water bottle and wear movement clothes.</p>
+                        <div class="program-meta">
+                            <div><span class="meta-label">Schedule & Location</span>Mondays, April 13 - June 22 (No Class May 18) @ UCC Main Hall</div>
+                            <div><span class="meta-label">Time Frame</span>2:15 PM - 3:00 PM</div>
+                            <div><span class="meta-label">Registration Cost</span>10 sessions / $110</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBSECTION: CHILDREN & YOUTH ART -->
+        <section id="children" class="content-section">
+            <h2 class="section-title">Children & Youth Programs</h2>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Kids Clay Art Class (Hand Building)</span>
+                    <span class="accordion-icon">💾</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Introduces basic skills of hand building. Students will discover ceramic sculpting techniques like pinch pots, coil, and slab construction. Materials and supplies are fully provided.</p>
+                        <div class="program-meta">
+                            <div><span class="meta-label">Session A (Ages 7-9)</span>Tuesdays, Apr 14 - May 12 | 3:00 - 4:30 PM ($160)</div>
+                            <div><span class="meta-label">Session B (Ages 9-13)</span>Mondays, May 25 - June 22 | 3:00 - 4:30 PM ($160)</div>
+                            <div><span class="meta-label">Instructor & Space</span>Ebony Faithful @ UCC Pottery Studio</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Skateboard Progression (Coastal Shred Academy)</span>
+                    <span class="accordion-icon">💾</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Positive and encouraging environments where skaters build strong core fundamentals, drop-ins, and ramp styles safely at their own pace. Helmets are strictly mandatory.</p>
+                        <div class="program-meta">
+                            <div><span class="meta-label">Beginner (Ages 6-9)</span>Tuesdays, April 7 - June 9 | 3:15 PM - 4:30 PM ($250)</div>
+                            <div><span class="meta-label">Intermediate (Ages 8-12)</span>Tuesdays, April 7 - June 9 | 4:35 PM - 5:50 PM ($250)</div>
+                            <div><span class="meta-label">Location Base</span>Seaplane Base Recreation Hall</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Youth Wheel Throwing Ceramics Workshop</span>
+                    <span class="accordion-icon">💾</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Learn the ancient art of wheel throwing including centering, pulling, shaping, and painting in a supportive environment. Prepare to get messy!</p>
+                        <div class="program-meta">
+                            <div><span class="meta-label">Ages & Dates Target</span>Ages 10-16 | Thursdays, April 9 - 30</div>
+                            <div><span class="meta-label">Time & Session Fees</span>3:00 PM - 5:00 PM | 4 sessions / $265</div>
+                            <div><span class="meta-label">Instructor & Space</span>Ting Chen @ UCC Pottery Studio</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Kids Yoga <span class="badge-cancelled">Cancelled</span></span>
+                    <span class="accordion-icon">💾</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p style="color: var(--text-secondary);">This program has been cancelled for the Spring season due to low registration numbers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBSECTION: BASEBALL & SOCCER -->
+        <section id="sports" class="content-section">
+            <h2 class="section-title">Baseball & Soccer Leagues</h2>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Little League Baseball Season Blocks</span>
+                    <span class="accordion-icon">💾</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Welcome to the 2026 baseball community season. Non-metal cleats and personal gloves are required for older cohorts.</p>
+                        <div class="program-meta">
+                            <div><span class="meta-label">Minor League (Grade 2-3)</span>Mondays, Apr 13 - Jun 22 | 4:45 - 5:45 PM ($60)</div>
+                            <div><span class="meta-label">Major League (Grade 4-5)</span>Thursdays, Apr 9 - Jun 18 | 4:45 - 6:00 PM ($60)</div>
+                            <div><span class="meta-label">Junior League (Grade 6-8)</span>Tuesdays, Apr 7 - Jun 23 | 5:00 - 6:15 PM ($60)</div>
+                            <div><span class="meta-label">Girls Little League (Grade 4-7)</span>Wednesdays, Apr 8 - Jun 17 | 4:45 - 6:00 PM ($60)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Community Soccer Division Season (Ages 3 - Grade 7)</span>
+                    <span class="accordion-icon">💾</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>All teams practice weekly and move towards dynamic match play structures. Cost is $40 per participant tier across the season layout.</p>
+                        <div class="program-meta">
+                            <div><span class="meta-label">Soccer U5 (Ages 3+)</span>Wednesdays, 3:00 - 4:00 PM @ Rec Hall</div>
+                            <div><span class="meta-label">Soccer U7 (Kin & Gr 1)</span>Mondays, 4:30 - 5:30 PM @ Rec Hall</div>
+                            <div><span class="meta-label">Soccer U9 Mixed Group</span>Tuesdays, 3:30 - 4:30 PM @ Rec Hall</div>
+                            <div><span class="meta-label">Soccer U11 Mixed Group</span>Wednesdays, 4:00 - 5:00 PM @ Tugwell Field</div>
+                            <div><span class="meta-label">Soccer U13 Mixed Group</span>Wednesdays, 5:15 - 6:15 PM @ Tugwell Field</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBSECTION: ADULT FITNESS & CLAY -->
+        <section id="adults" class="content-section">
+            <h2 class="section-title">Adult Fitness & Studio Clay</h2>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Introduction to the Pottery Wheel (Age 16+)</span>
+                    <span class="accordion-icon">💾</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Learn to make various functional ceramic items including mugs, bowls, and flatware. Covers throwing, trimming, wedging safety rules, and final glazing processes.</p>
+                        <div class="program-meta">
+                            <div><span class="meta-label">Dates & Location Base</span>Thursdays, April 2 - 30 @ UCC Pottery Studio</div>
+                            <div><span class="meta-label">Time Frame & Fee</span>6:00 PM - 8:30 PM | $325 + GST</div>
+                            <div><span class="meta-label">Class Instructor</span>Sara Newstead</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Flow Yoga, Power Yoga & Restorative Yoga Sets</span>
+                    <span class="accordion-icon">💾</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Dynamic adult movement sequences led by instructor Heather Frazer to support intentional alignment, body stability, and mental clarity.</p>
+                        <div class="program-meta">
+                            <div><span class="meta-label">Flow Yoga (Tuesdays)</span>5:30 PM - 6:30 PM ($72 Session A / $84 Session B)</div>
+                            <div><span class="meta-label">Slow Restorative (Tuesdays)</span>7:00 PM - 8:15 PM ($90 Session A / $105 Session B)</div>
+                            <div><span class="meta-label">Power Yoga (Thursdays)</span>9:00 AM - 10:00 AM ($72 per set tier block)</div>
+                            <div><span class="meta-label">Drop-in Alternatives</span>Available space-permitting ($15-$18 per class)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBSECTION: OLDER ADULTS -->
+        <section id="olderadults" class="content-section">
+            <h2 class="section-title">Older Adult & 50+ Active Living</h2>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Chi Gong Practice Matrix</span>
+                    <span class="accordion-icon">💾</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Learn the eight Essential Standing Exercises of Chi Gong. Boost flexibility, strength, balance, and natural joint range-of-motion. No prior experience required.</p>
+                        <div class="program-meta">
+                            <div><span class="meta-label">Schedule Outline</span>Mondays & Wednesdays (Ongoing starting April 1)</div>
+                            <div><span class="meta-label">Time Frame & Location</span>10:30 AM - 11:30 AM @ UCC Main Hall & Studio</div>
+                            <div><span class="meta-label">Session Costs</span>$3 drop-in fee (No Class April 6 & May 18)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Dance Fit 50+</span>
+                    <span class="accordion-icon">💾</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Exercise memory, rhythm, balance, and physical coordination with fun, simple choreography in a friendly, low-stress social setting.</p>
+                        <div class="program-meta">
+                            <div><span class="meta-label">Schedule Outline</span>Tuesdays & Fridays (Ongoing starting April 7)</div>
+                            <div><span class="meta-label">Time & Space Point</span>9:00 AM - 10:00 AM @ UCC Main Hall</div>
+                            <div><span class="meta-label">Costs & Instructor</span>$6 drop-in fee | Instructor: Sarah Hogan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBSECTION: REGISTRATION GUIDELINES -->
+        <section id="register" class="content-section">
+            <h2 class="section-title">Registration Guidelines & Forms</h2>
+            <div class="accordion-item" style="background: #eef3f5; border: 1px dashed var(--ucluelet-teal);">
+                <div style="padding: 24px;">
+                    <h3>Three Simple Channels to Secure Registration</h3>
+                    <p style="margin-top: 10px; font-size: 15px; color: var(--text-primary);">
+                        All dynamic spaces operate strictly on a first-come, first-served pipeline. Fees are due in full upon booking.
+                    </p>
+                    <ul style="margin: 14px 20px; font-size: 14px; color: var(--text-secondary); line-height: 1.7;">
+                        <li><strong>Online Interface:</strong> Account setup and active credit card required.</li>
+                        <li><strong>Phone Desk:</strong> Contact the Community Centre at 250-726-7772 (9:00 AM - 4:30 PM).</li>
+                        <li><strong>In-Person Intake:</strong> Main counter processing directly inside the UCC facility hub.</li>
+                    </ul>
+                    <a href="https://ucluelet.ca/community/parks-recreation/activity-guide-registration" target="_blank" class="btn-primary">Go to Online Registration Portal</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- UI Action Script Logic -->
+    <script>
+        function toggleAccordion(element) {
+            const icon = element.querySelector('.accordion-icon');
+            const content = element.nextElementSibling;
+            
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0px';
+                icon.textContent = '💾';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.textContent = '📭';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Handle clean target scroll adjustments smoothly
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
